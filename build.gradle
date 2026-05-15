@@ -1,0 +1,69 @@
+plugins {
+    id 'java'
+    id 'maven-publish'
+}
+
+java {
+    sourceCompatibility = JavaVersion.VERSION_11
+    targetCompatibility = JavaVersion.VERSION_11
+}
+
+version = '1.1.1'
+description = 'Java design patterns, algorithms, and small console examples for developer onboarding and practice.'
+
+repositories {
+    mavenCentral()
+}
+
+dependencies {
+    // TESTING
+    testImplementation group: 'org.hamcrest', name: 'hamcrest-all', version: '1.3'
+    testImplementation group: 'org.mockito', name: 'mockito-core', version: '3.+' // Updated version
+    testImplementation 'org.junit.jupiter:junit-jupiter-api:5.10.0'
+    testRuntimeOnly 'org.junit.jupiter:junit-jupiter-engine:5.10.0'
+
+    // Libraries which are not in Maven but in our libs directory
+    //api fileTree(include: ['*.jar'], dir: 'libs')
+
+    implementation group: 'org.apache.logging.log4j', name: 'log4j-api', version: '2.20.0'
+    implementation group: 'org.apache.logging.log4j', name: 'log4j-core', version: '2.20.0'
+
+    implementation group: 'org.apache.commons', name: 'commons-lang3', version: '3.+'
+    implementation group: 'org.apache.commons', name: 'commons-csv', version: '1.5'
+    implementation group: 'org.apache.commons', name: 'commons-text', version: '1.3'
+
+}
+
+// Test configuration
+test {
+    useJUnitPlatform() // Enables JUnit 5 platform
+    testLogging {
+        events "passed", "skipped", "failed", "standardOut", "standardError"
+    }
+}
+
+// Keep Javadoc useful for this learning project without requiring comments on every
+// demo main method, enum constant, and generated default constructor.
+javadoc {
+    options.addStringOption('Xdoclint:all,-missing', '-quiet')
+}
+
+// Jar task for sources
+task sourceJar(type: Jar) {
+    duplicatesStrategy = DuplicatesStrategy.EXCLUDE
+    zip64 = true
+    from sourceSets.main.allJava
+    archiveClassifier.set("sources")
+}
+
+// Publishing configuration
+publishing {
+    publications {
+        mavenJava(MavenPublication) {
+            groupId = 'com.sadevio'
+            artifactId = 'sadevio-design-patterns'
+            from components.java
+            artifact sourceJar
+        }
+    }
+}

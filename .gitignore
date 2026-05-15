@@ -1,0 +1,11 @@
+.gradle/
+build/
+*.class
+*.hprof
+.DS_Store
+**/.DS_Store
+out/
+target/
+.idea/workspace.xml
+.idea/
+${sys:catalina.base}/
